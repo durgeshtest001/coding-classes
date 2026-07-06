@@ -1,0 +1,71 @@
+/* ==========================================================================
+   CodeMaster Academy — Responsive Stylesheet
+   Mobile-first adjustments across breakpoints
+   ========================================================================== */
+
+/* -------------------- Large Desktops (below 1200px) -------------------- */
+@media (max-width: 1199.98px) {
+  .section-padding { padding: 85px 0; }
+  .code-window { transform: none; }
+}
+
+/* -------------------- Tablets (below 991px) -------------------- */
+@media (max-width: 991.98px) {
+  .section-padding { padding: 70px 0; }
+  .hero-section { text-align: center; padding-top: calc(var(--navbar-height) + 20px); padding-bottom: 60px; min-height: auto; }
+  .hero-content { margin-bottom: 50px; }
+  .hero-btn-group { justify-content: center; }
+  .hero-content p.lead-text { margin-left: auto; margin-right: auto; }
+  .navbar-custom .navbar-collapse {
+    background: var(--color-white);
+    margin-top: 14px;
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .navbar-custom .nav-link { margin: 6px 0; }
+  .about-img-float { display: none; }
+  .about-exp-badge { left: 10px; }
+  .cta-band { padding: 40px 28px; text-align: center; }
+  .footer-brand { justify-content: center; }
+  .site-footer .text-lg-start { text-align: center !important; }
+  .site-footer .col-lg-3, .site-footer .col-lg-2 { margin-bottom: 40px; }
+  .newsletter-form { max-width: 380px; margin: 10px auto 0; }
+  .social-icons { justify-content: center; }
+}
+
+/* -------------------- Small Tablets / Large Phones (below 767px) -------------------- */
+@media (max-width: 767.98px) {
+  .section-padding { padding: 60px 0; }
+  .section-title { font-size: 1.7rem; }
+  .page-header { padding: calc(var(--navbar-height) + 40px) 0 60px; }
+  .stat-number { font-size: 1.9rem; }
+  .admission-form-wrap, .contact-form-wrap { padding: 28px 22px; }
+  .filter-bar { gap: 8px; }
+  .filter-btn { padding: 7px 16px; font-size: 0.82rem; }
+  .code-window-body { min-height: 220px; font-size: 0.82rem; padding: 20px 16px; }
+  .back-to-top { width: 44px; height: 44px; bottom: 20px; right: 20px; }
+  .cta-band h2 { font-size: 1.5rem; }
+}
+
+/* -------------------- Phones (below 575px) -------------------- */
+@media (max-width: 575.98px) {
+  .hero-content h1 { font-size: 2rem; }
+  .hero-btn-group { flex-direction: column; width: 100%; }
+  .hero-btn-group .btn { width: 100%; justify-content: center; }
+  .eyebrow { font-size: 0.72rem; padding: 5px 12px; }
+  .navbar-custom .navbar-brand { font-size: 1.2rem; }
+  .navbar-custom .navbar-brand .brand-mark { width: 36px; height: 36px; }
+  .testimonial-card, .feature-card { padding: 24px 20px; }
+  .gallery-item img { height: 220px; }
+  .step-card { padding: 20px 12px; }
+  .lightbox-close { top: 16px; right: 20px; font-size: 1.6rem; }
+  .newsletter-form { flex-direction: column; border-radius: var(--radius-md); }
+  .newsletter-form input, .newsletter-form button { width: 100%; padding: 12px 16px; }
+  .newsletter-form button { padding: 12px; }
+}
+
+/* -------------------- Print -------------------- */
+@media print {
+  .navbar-custom, .back-to-top, .loading-screen, .site-footer, .btn { display: none !important; }
+}

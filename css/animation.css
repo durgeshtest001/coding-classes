@@ -1,0 +1,136 @@
+/* ==========================================================================
+   CodeMaster Academy — Animation Stylesheet
+   Keyframes, scroll-reveal utilities, micro-interactions
+   ========================================================================== */
+
+/* -------------------- Keyframes -------------------- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes loaderMove {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes floatX {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(12px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+  70% { box-shadow: 0 0 0 16px rgba(56, 189, 248, 0); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* -------------------- Floating decorative shapes -------------------- */
+.float-shape { animation: floatY 5s ease-in-out infinite; }
+.float-shape-slow { animation: floatY 8s ease-in-out infinite; }
+.float-shape-x { animation: floatX 6s ease-in-out infinite; }
+.spin-slow { animation: spinSlow 18s linear infinite; }
+
+.pulse-dot { animation: pulseGlow 2.2s infinite; border-radius: 50%; }
+
+.hero-scroll-indicator .scroll-arrow { animation: bounceArrow 1.8s ease-in-out infinite; }
+
+/* -------------------- Scroll Reveal (IntersectionObserver driven) -------------------- */
+[data-aos] {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 0.8s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-aos].aos-visible { opacity: 1; transform: none !important; }
+
+[data-aos="fade-up"] { transform: translateY(45px); }
+[data-aos="fade-down"] { transform: translateY(-45px); }
+[data-aos="fade-left"] { transform: translateX(45px); }
+[data-aos="fade-right"] { transform: translateX(-45px); }
+[data-aos="zoom-in"] { transform: scale(0.9); }
+[data-aos="fade-up"].aos-visible,
+[data-aos="fade-down"].aos-visible,
+[data-aos="fade-left"].aos-visible,
+[data-aos="fade-right"].aos-visible,
+[data-aos="zoom-in"].aos-visible { transform: translate(0,0) scale(1); }
+
+/* Stagger helper delays */
+[data-aos-delay="100"] { transition-delay: 0.1s; }
+[data-aos-delay="200"] { transition-delay: 0.2s; }
+[data-aos-delay="300"] { transition-delay: 0.3s; }
+[data-aos-delay="400"] { transition-delay: 0.4s; }
+[data-aos-delay="500"] { transition-delay: 0.5s; }
+[data-aos-delay="600"] { transition-delay: 0.6s; }
+
+/* -------------------- Page load entrance for Hero -------------------- */
+.hero-content > * { animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-content .eyebrow { animation-delay: 0.1s; }
+.hero-content h1 { animation-delay: 0.22s; }
+.hero-content p.lead-text { animation-delay: 0.34s; }
+.hero-content .hero-btn-group { animation-delay: 0.46s; }
+.hero-code-visual { animation: scaleIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+
+/* -------------------- Hover micro-interactions -------------------- */
+.feature-card:hover .feature-icon { transform: rotate(-8deg) scale(1.08); }
+
+.btn-primary-custom, .btn-accent-custom, .btn-outline-custom { will-change: transform; }
+
+/* Ripple-like active state */
+.btn:active { transform: scale(0.97); }
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-aos] { opacity: 1 !important; transform: none !important; }
+}
